@@ -29,7 +29,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "httpx>=0.27"]
+dev = ["pytest>=8", "httpx>=0.27", "httpx2>=2.0"]
 
 [project.urls]
 Homepage = "https://github.com/prashantbhardwaj30/kya-rails"
@@ -43,4 +43,3 @@ demo = ["static/*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
-filterwarnings = ["ignore:Using .httpx. with .starlette.testclient. is deprecated"]
