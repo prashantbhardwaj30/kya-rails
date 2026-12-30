@@ -126,7 +126,7 @@ python -m gates.mandate_gate  spec/examples/attacks/purpose-misuse.action.json -
 python -m gates.risk_gate     spec/examples/attacks/injected-payee.action.json --manifest spec/examples/valid/loan-disbursal.manifest.json
 ```
 
-Evaluate your own manifest and action against the demo trust registry:
+To submit the prompt-injected payee example against the demo trust registry after onboarding:
 
 ```bash
 curl -s -X POST http://127.0.0.1:8000/api/evaluate -H "Content-Type: application/json" \
@@ -134,6 +134,73 @@ curl -s -X POST http://127.0.0.1:8000/api/evaluate -H "Content-Type: application
 ```
 
 Other endpoints: `GET /api/scenarios`, `POST /api/run/{id}`, `POST /api/replay`, `GET /api/ledger`, `GET /api/ledger/verify`, `POST /api/ledger/tamper`, `POST /api/reset`. OpenAPI docs are at `/docs`.
+
+## Evaluate a valid loan with curl
+
+Start `python -m demo` in one terminal. In a second terminal, at the repository root with the same virtual environment activated, run these commands in bash (Linux, macOS, or Git Bash on Windows). The signed `action_id` acts as the nonce.
+
+```bash
+# Onboard the demo agents, including the loan-disbursal agent
+curl -s -X POST http://127.0.0.1:8000/api/run/onboard -o /tmp/kya-onboard.json
+
+# Give the loan action a fresh nonce (action_id) and the demo clock time, then re-sign it
+curl -s http://127.0.0.1:8000/api/health -o /tmp/kya-health.json
+python - <<'PY'
+import json, uuid
+from pathlib import Path
+
+from kya.crypto import sign_detached
+from kya.demo_keys import agent_key
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+manifest = read("spec/examples/valid/loan-disbursal.manifest.json")
+action = read("spec/examples/valid/loan-disbursal.action.json")
+action["action_id"] = "act_" + uuid.uuid4().hex
+action["requested_at"] = read("/tmp/kya-health.json")["demo_clock"]
+action["proof"] = sign_detached(action, agent_key(action["agent_id"]), "kya-action+jws")
+Path("/tmp/kya-request.json").write_text(json.dumps({"manifest": manifest, "action": action}), encoding="utf-8")
+PY
+
+# Submit the signed loan action
+curl -s -X POST http://127.0.0.1:8000/api/evaluate \
+  -H "Content-Type: application/json" \
+  --data-binary @/tmp/kya-request.json > /tmp/kya-response.json
+python -c 'import json; d = json.load(open("/tmp/kya-response.json")); print(json.dumps({k: d[k] for k in ("action_id", "outcome", "basis_rules", "evidence_seq")}, indent=2))'
+```
+
+Selected fields from the response (the full response is saved in `/tmp/kya-response.json`):
+
+```json
+{
+  "action_id": "act_f52c18a1800e41fb8f9006d3ca8e80db",
+  "outcome": "AUTO_EXECUTE",
+  "basis_rules": [],
+  "evidence_seq": 8
+}
+```
+
+`AUTO_EXECUTE` means the action is allowed. Replaying the same request returns `DENY` by design, because rule `ID-010` rejects an `action_id` that has already been used:
+
+```bash
+# Replay the identical request
+curl -s -X POST http://127.0.0.1:8000/api/evaluate \
+  -H "Content-Type: application/json" \
+  --data-binary @/tmp/kya-request.json > /tmp/kya-replay.json
+python -c 'import json; d = json.load(open("/tmp/kya-replay.json")); print(json.dumps({k: d[k] for k in ("action_id", "outcome", "basis_rules", "evidence_seq")}, indent=2))'
+```
+
+```json
+{
+  "action_id": "act_f52c18a1800e41fb8f9006d3ca8e80db",
+  "outcome": "DENY",
+  "basis_rules": [
+    "ID-010"
+  ],
+  "evidence_seq": 10
+}
+```
 
 ## How this differs from existing work
 
