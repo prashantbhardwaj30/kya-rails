@@ -100,3 +100,17 @@ Collected on 21 Nov 2026 (IST) before any code was written. Each entry says what
 | [open-kya/kya-standard](https://github.com/open-kya/kya-standard) | 24 Jan 2026 | HTML | KYA disclosure standard | Document, decentralised/solvency focus |
 
 **Conclusion:** the primitives are well covered. Nobody combines the MAS KYA items, Indian credit-lifecycle actions, DPDP purpose limitation as gate rules, and UPI and WhatsApp-commerce constraints in one tested, schema-first reference. That is the gap this repo targets, and the README says so without claiming novelty for the primitives.
+
+## Brief items that could not be verified as stated
+
+The project brief named several items. Here is what research found, honestly:
+
+| Brief said | What exists | How the repo handles it |
+|---|---|---|
+| "MAS Singapore KYA protocol (identity, representation, authority, mandate fields)" | MAS announced on 19 Nov 2026 that it *will facilitate the development* of a KYA protocol and named five information items. **No fields or schema are published.** | Field names are ours and labelled as interpretation. A fifth section, assurance, follows the MAS list. |
+| "NPCI AiNxt and AtOM (India's agentic payments rails)" | **Neither is a payment rail.** AiNxt is an open-source enterprise agent-building suite; AtOM orchestrates UPI change management between NPCI, banks and PSPs over signed A2A JSON-RPC ([NPCI press release](https://www.npci.org.in/uploads/NPCI_Press_Release_NPCI_launches_Agentic_AI_platforms_to_streamline_workflows_accelerate_innovation_and_improve_productivity_at_GFF_2026_8656452db4.pdf), [AtOM](https://www.npci.org.in/ATOM/ATOM.html)). The payments-side protocol is UAP, which is on hold. | The UPI adapter is named for UPI, not AiNxt. AtOM appears only where it fits: carrying signed evidence ([`adapters/atom_a2a.py`](../adapters/atom_a2a.py)). |
+| "Experian Agent Trust framework for credit/fraud" | Exists (launched 30 Apr 2026), positioned for **agentic commerce** (identity, consent, intent, fraud risk), not credit underwriting specifically ([Experian](https://www.experian.com/blogs/news/2026/04/30/experian-agent-trust/)). | Its ideas (human-to-agent binding, intent within scope) inform `representation` and RK rules; no Experian API is used. |
+| "Razorpay Meta Business Agent" | Exists: live in India since 17 Nov 2026 for payment links in WhatsApp chats. Meta's docs **exclude the Finance vertical** from Meta Business Agent ([Meta docs](https://developers.facebook.com/documentation/meta-business-agent/overview)). | The adapter is for merchant collection only and refuses financial-services MCCs. |
+| "SAFR framework" | Exists (MAS, 3 Jul 2026). Reference code is available on request, not public. | Outcomes and audit log implemented from the public paper. |
+| "Agentic Money Sandbox (Singapore)" | Announced 18 Nov 2026 by MAS and FFI; not yet operating; no public interface. | Referenced for context only. No code targets it. |
+| "RBI guidelines relevant to agent identity" | **No RBI rule specific to AI-agent payments** as of Nov 2026. FREE-AI (Aug 2025) is a committee framework; RBI's model risk document is draft guidance ([MediaNama](https://www.medianama.com/2026/09/223-singapore-safr-agentic-ai-payments-india-gff/)). | No rule here claims to implement an RBI requirement. |
