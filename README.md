@@ -1,8 +1,12 @@
 # kya-rails
 
+![status: reference implementation — mock rails, not production](https://img.shields.io/static/v1?label=status&message=reference%20implementation%20%E2%80%94%20mock%20rails%2C%20not%20production&color=orange)
+[![CI](https://github.com/prashantbhardwaj30/kya-rails/actions/workflows/ci.yml/badge.svg)](https://github.com/prashantbhardwaj30/kya-rails/actions/workflows/ci.yml)
+
+**Status: reference implementation — mock rails, not production.**
+
 **Know Your Agent (KYA) for Indian BFSI.** A runnable reference that checks every AI-agent action against *who the agent is, whom it represents, what authority and mandate it holds, and how much assurance backs it*, then decides **Deny / Escalate / Auto-Execute / Observe** and writes a tamper-evident evidence record. It covers credit bureau checks, loan disbursal and UPI-style agent payments.
 
-[![CI](https://github.com/prashantbhardwaj30/kya-rails/actions/workflows/ci.yml/badge.svg)](https://github.com/prashantbhardwaj30/kya-rails/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Runtime deps: 4](https://img.shields.io/badge/runtime%20deps-4-blue)
