@@ -1,19 +1,25 @@
 # kya-rails
 
-![status: reference implementation — mock rails, not production](https://img.shields.io/static/v1?label=status&message=reference%20implementation%20%E2%80%94%20mock%20rails%2C%20not%20production&color=orange)
-[![CI](https://github.com/prashantbhardwaj30/kya-rails/actions/workflows/ci.yml/badge.svg)](https://github.com/prashantbhardwaj30/kya-rails/actions/workflows/ci.yml)
+![status: reference implementation — mock rails, not production](https://img.shields.io/static/v1?label=status&message=reference%20implementation%20%E2%80%94%20mock%20rails%2C%20not%20production&color=orange) [![CI](https://github.com/prashantbhardwaj30/kya-rails/actions/workflows/ci.yml/badge.svg)](https://github.com/prashantbhardwaj30/kya-rails/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Runtime deps: 4](https://img.shields.io/badge/runtime%20deps-4-blue)
 
 **Status: reference implementation — mock rails, not production.**
 
 **Know Your Agent (KYA) for Indian BFSI.** A runnable reference that checks every AI-agent action against *who the agent is, whom it represents, what authority and mandate it holds, and how much assurance backs it*, then decides **Deny / Escalate / Auto-Execute / Observe** and writes a tamper-evident evidence record. It covers credit bureau checks, loan disbursal and UPI-style agent payments.
 
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Runtime deps: 4](https://img.shields.io/badge/runtime%20deps-4-blue)
-
 > **Disclaimer.** This is a personal project by Prashant Bhardwaj. It is not affiliated with, endorsed by, or built for CRIF, NPCI, MAS, RBI, Razorpay, Meta, Experian or any other organisation named here. Every adapter is a **mock**: no real payment, bureau or messaging API is called. All organisations, people, accounts and VPAs in the examples are fictional. The demo keys are derived from public seeds and must never be used for anything real. Nothing here is legal or regulatory advice.
 
-![Prompt-injected payee denied, with the evidence trail](docs/screenshots/injection-deny.png)
+## Quickstart
+
+Python 3.11 or newer. No API keys, no cloud, no model calls.
+
+```bash
+git clone https://github.com/prashantbhardwaj30/kya-rails.git
+cd kya-rails
+python -m venv .venv && source .venv/bin/activate      # Windows cmd: .venv\Scripts\activate
+pip install -e ".[dev]"
+pytest                                                 # 87 tests
+python -m demo                                         # open http://127.0.0.1:8000
+```
 
 ---
 
@@ -88,6 +94,8 @@ Outcomes follow SAFR's four dispositions: any FAIL → **DENY**, else any REVIEW
 
 ## Demo
 
+![Prompt-injected payee denied, with the evidence trail](docs/screenshots/injection-deny.png)
+
 | # | Scenario | Outcome | Deciding rules |
 |---|---|---|---|
 | 1 | Onboard four agents | 4 registered | ID-001, ID-003 to ID-007 |
@@ -108,18 +116,7 @@ Outcomes follow SAFR's four dispositions: any FAIL → **DENY**, else any REVIEW
 
 A recording script with Hinglish captions for YouTube is in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md). The UI has a caption toggle.
 
-## Quickstart
-
-Python 3.11 or newer. No API keys, no cloud, no model calls.
-
-```bash
-git clone https://github.com/prashantbhardwaj30/kya-rails.git
-cd kya-rails
-python -m venv .venv && source .venv/bin/activate      # Windows cmd: .venv\Scripts\activate
-pip install -e ".[dev]"
-pytest                                                 # 87 tests
-python -m demo                                         # open http://127.0.0.1:8000
-```
+## Command-line and API examples
 
 Run a single gate from the command line (exit code 1 means FAIL):
 
