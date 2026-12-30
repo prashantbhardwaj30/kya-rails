@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "kya-rails"
 version = "0.1.0"
 description = "Know Your Agent (KYA) reference implementation for Indian BFSI: signed agent manifests, three fraud gates, SAFR-style dispositions and a hash-chained evidence trail."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Prashant Bhardwaj" }]
 requires-python = ">=3.11"
 keywords = ["agent-identity", "kya", "agentic-payments", "bfsi", "fraud-prevention", "mcp", "upi", "dpdp"]
@@ -16,7 +17,6 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
-  "License :: OSI Approved :: MIT License",
   "Topic :: Office/Business :: Financial",
   "Topic :: Security :: Cryptography",
 ]
