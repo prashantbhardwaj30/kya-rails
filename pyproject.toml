@@ -35,7 +35,7 @@ dev = ["pytest>=8", "httpx>=0.27", "httpx2>=2.0"]
 Homepage = "https://github.com/prashantbhardwaj30/kya-rails"
 
 [tool.setuptools]
-packages = ["kya", "gates", "adapters", "demo"]
+packages = ["kya", "gates", "adapters", "demo", "demo.static"]
 
 [tool.setuptools.package-data]
 demo = ["static/*"]
